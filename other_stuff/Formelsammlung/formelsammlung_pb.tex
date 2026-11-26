@@ -14,7 +14,7 @@
 % possible options: color/nocolor, english/german, threecolumn
 % defaults: color, english
 \documentclass[english]{latex4ei/latex4ei_sheet}
-\usepackage{amsmath}
+\usepackage{amsmath, amssymb, amsthm}
 \usepackage{gensymb}
 \usepackage{tikz}
 \usetikzlibrary{math}
@@ -34,9 +34,11 @@
 \usepackage{bodegraph}
 \usepackage{tabularx}
 \usepackage{pgf}
+\usepackage{steinmetz} % for phasors (\phase etc.)
 %prevent redefinition of \erf
 \let\erf\relax
 \usepackage{physics}
+
 
 \def\centerarc[#1](#2)(#3:#4:#5)
 % Syntax: [draw options] (center) (initial angle:final angle:radius)
@@ -58,11 +60,13 @@
 \myemail{info@latex4ei.de}			% optional, delete if unchanged
 \mywebsite{www.latex4ei.de}			% optional, delete if unchanged
 
+%\everymath\expandafter{\the\everymath\rmfamily}
+%\everydisplay{\rmfamily}
 
 % ======================================================================
 % Begin
 % ======================================================================
-\begin{document}
+  \begin{document}
 
 % Title
 % ----------------------------------------------------------------------
@@ -94,6 +98,7 @@
 \newpage
 \input{sub_docs/elektronik}
 \input{sub_docs/analoge_filter}
+\newpage
 \input{sub_docs/digitale_filter}
 \input{sub_docs/physik}
 \input{sub_docs/finanzen}

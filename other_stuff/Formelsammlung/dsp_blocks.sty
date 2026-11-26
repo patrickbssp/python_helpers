@@ -18,17 +18,17 @@
 	delay/.style={
 		draw,
 		rectangle,
-		minimum width=6mm,
-		minimum height=6mm,
-		font=\small
+		minimum width=5mm,
+		minimum height=5mm,
+		font=\tiny
 	},
 	gain/.style={
     	draw,
 		isosceles triangle,
 		isosceles triangle apex angle=60,
 		shape border rotate=0,
-		minimum height=6mm,
-		minimum width=6mm,
+		minimum height=4mm,
+		minimum width=4mm,
 		inner sep=1pt,
 		font=\small,
 		align=center
@@ -36,7 +36,7 @@
 	summer/.style={
 		draw,
 		circle,
-		minimum size=5mm,
+		minimum size=4mm,
 		inner sep=0pt,
 		font=\small
 	},
@@ -49,15 +49,27 @@
 \newcommand{\DSPDelay}[2][]{%
 	\node[delay,#1] (#2) {$z^{-1}$};
 }
+\newcommand{\DSPDelayP}[3][]{%
+	\node[delay,#1] (#2) at #3 {$z^{-1}$};
+}
 
 % Summer
 \newcommand{\DSPSummer}[2][]{%
 	\node[summer,#1] (#2) {$+$};
+}
+\newcommand{\DSPSummerP}[3][]{%
+	\node[summer,#1] (#2) at #3 {$+$};
 }
 
 % Gain block
 \newcommand{\DSPGain}[3][]{%
 	\node[gain,#1,label=above:{$#3$}] (#2) {};
 }
+
+% Gain block
+\newcommand{\DSPGainP}[4][]{%
+	\node[gain,#1,label=above:{$#4$}] (#2) at #3 {};
+}
+
 
 \endinput

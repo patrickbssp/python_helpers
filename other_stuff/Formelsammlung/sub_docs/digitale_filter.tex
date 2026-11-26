@@ -1,11 +1,101 @@
 \section{Digitale Filter}
 
+% Referenz: [DSP1] Signalverarbeitung, Meyer, 6. Auflage
+
+\begin{sectionbox}
+\subsection{Differenzengleichung}
+
+
+	% Source [DSP1] p. 231
+	\begin{emphbox}	
+	\begin{tabular}{ll}
+		
+		& $ y[n] = \sum\limits_{i=0}^{N} b_i x[n-i] - \sum\limits_{i=1}^{M} a_i y[n-i]$
+		
+	\end{tabular}
+	\end{emphbox}
+	
+	
+	\begin{symbolbox}
+	\begin{tabular}{ll}
+		$ P $    & Feedforward Filterordnung \\
+		$ b_i $  & Feedforward Filterkoeff. \\
+		$ Q $    & Feedback Filterordnung \\
+		$ a_i $  & Feedback Filterkoeff. \\
+		$ x[n] $ & Eingangssignal \\
+		$ y[n] $ & Ausgangssignal
+	\end{tabular}
+\end{symbolbox}
+\end{sectionbox}
+\subsection{Impulsantwort}
+
+\subsection{Übertragungsfunktion}
+	\begin{emphbox}
+	$ H(z) = \frac{Y(z)}{X(z)} = \frac{\mathcal{Z}\{y[k]\}}{\mathcal{Z}\{x[k]\}} = \frac{\sum\limits_{i=0}^{N} b_i z^{-i}}{1+\sum\limits_{i=1}^{M} a_i z^{-i}} $ \\
+	= $\frac{b_0 + b_1 \cdot z^{-1} + b_2 \cdot z^{-2} + \dots + b_N \cdot z^{-N}}{1 + a_1 \cdot z^{-1} + a_2 \cdot z^{-2} + \dots + a_M \cdot z^{-M}}$ \\
+\end{emphbox}
+
+
+
+
+\begin{sectionbox}
+	Kontinuierliche LTI-Systeme:
+	\begin{emphbox}
+		$ H(s) = \frac{Y(s)}{X(s)} = \frac{\mathcal{L}\{y(t)\}}{\mathcal{L}\{x(t)\}} $ bzw. $ Y(s) = H(s) \cdot X(s) $
+	\end{emphbox}
+\end{sectionbox}
+\begin{sectionbox}
+	Zeitdiskrete LTI-Systeme:
+	\begin{emphbox}
+		$ H(z) = \frac{Y(z)}{X(z)} = \frac{\mathcal{Z}\{y[k]\}}{\mathcal{Z}\{x[k]\}} $
+	\end{emphbox}
+\end{sectionbox}
+
+
+Laplace: $ s = \sigma + j \omega $ (transient and steady state)
+
+Fourier: $ s = j \omega $ mit $\sigma = 0$ (steady state only)
+
+
+Einordnung:
+FT: Fourier-Transformation
+FTA: Fourier-Transformation für Abtastsignale
+LT: Laplace-Transformation
+ZT: Laplace-Transformation für Abtastsignale
+
+Laplace-Transformation: $ x(t) \rightarrow X(s) $
+
+z-Transformation: 
+
+\subsection{Übersicht Transformationen}
+
+Diskretisierung = Abtastung
+
+\begin{tikzpicture}
+	
+	
+	\node (UL) [draw=black,align=center] at (0,0) {kont. Zeitb.\\ x(t)};
+	\node (UR) [draw=black,align=center] at (4,0) {Laplace-Bildb.\\ X(s)};
+	\node (LL) [draw=black,align=center] at (0,-2) {diskr. Zeitb.\\x[n]};
+	\node (LR) [draw=black,align=center] at (4,-2) {z-Bildb.\\X(z)};
+	\draw [dashed] (2,0) to (2,-3);
+	\draw [dashed] (-1,-1) to (5,-1);
+	\draw (UL) edge[->] node[above,align=center] {LT} (UR);
+	\draw (UL) edge[->] node[right,align=center] {Abtastung} (LL);
+	\draw (LL) edge[->] node[above,align=center,fill=white] {ZT} (LR);
+	\node[text width=3cm,align=center] at (0,-3) {Zeitbereich};
+	\node[text width=3cm,align=center] at (4,-3) {Spektralbereich};
+	\node[text width=3cm,align=center,rotate=90] at (5,0) {kontinuierlich};
+	\node[text width=3cm,align=center,rotate=90] at (5,-2) {diskret};
+
+\end{tikzpicture}
+
 \subsection{FIR-Filter}
 Finite impulse filter, auch Transversalfilter.
-Eigenschaften:
-- nicht schwingungsfähig, daher stabil
-- normalerweise nicht rekursiv
-- meistens digital
+Eigenschaften:\\
+- nicht schwingungsfähig, daher stabil\\
+- normalerweise nicht rekursiv\\
+- meistens digital\\
 - Polverteilung: n-fache Polstelle im Ursprung
 - bei rekursiven FIR-Filtern fallen Nullstellen mit Polstellen zusammen -> stabil
 - Koeffizientenzahl = Ordnung + 1
@@ -20,26 +110,54 @@ Eigenschaften:
 	
 %g(t) Impulsantwort auf Einheitsimpuls \delta(t)
 
+	\begin{emphbox}
+		Differenzengleichung:
+		$ {\scriptstyle y[n]=\sum\limits_{i=0}^{N}{b_i x[n-i]}} $ \\
+
+
+		Transferfunktion: $ {\scriptstyle H(z) =\sum\limits_{i=0}^{N}{b_i z^{-i}}} $
+		
+		
+	\end{emphbox}
+
+	\begin{symbolbox}
+	\begin{tabular}{ll}
+		$ N $    & Filterordnung \\
+		$ b_i $  & Filterkoeff. \\
+		$ x[n] $ & Eingangssignal \\
+		$ y[n] $ & Ausgangssignal
+	\end{tabular}
+\end{symbolbox}
+
+\subsubsection{Direktform 1}
+
+\begin{sectionbox}
+	\includestandalone{circuits/fir_df1.tikz}
+\end{sectionbox}
+
+\subsubsection{Direktform 2}
+
+\begin{sectionbox}
+	\includestandalone{circuits/fir_df2.tikz}
+\end{sectionbox}
+
+
 \subsection{IIR-Filter}
 
 	\begin{emphbox}	
 	\begin{tabular}{ll}
-		
+		Differenzengleichung:
 		& $ y[n] = \sum\limits_{i=0}^{P} b_i x[n-i] + \sum\limits_{i=1}^{Q} a_i y[n-i]$
-		
 	\end{tabular}
 \end{emphbox}
 
 mit:
 
 	\begin{symbolbox}
-		\begin{tabular}{ll}
-			$ P $    & Feedforward Filterordnung \\
-			$ b_i $  & Feedforward Filterkoeff. \\
-			$ Q $    & Feedback Filterordnung \\
-			$ a_i $  & Feedback Filterkoeff. \\
-			$ x[n] $ & Eingangssignal \\
-			$ y[n] $ & Ausgangssignal
+		\begin{tabular}{@{}llll@{}}
+			$P$    & Feedforward Filterord.   & $Q$    & Feedback Filterord. \\
+			$b_i$  & Feedforward Filterkoeff. & $a_i$  & Feedback Filterkoeff. \\
+			$x[n]$ & Eingangssignal           & $y[n]$ & Ausgangssignal
 		\end{tabular}
 	\end{symbolbox}
 
@@ -49,6 +167,12 @@ mit:
 	
 	\begin{sectionbox}
 	\includestandalone{circuits/iir_df1.tikz}
+\end{sectionbox}
+	
+\subsubsection{Direktform 2}
+
+\begin{sectionbox}
+	\includestandalone{circuits/iir_df2.tikz}
 \end{sectionbox}
 
 	
@@ -81,18 +205,10 @@ mit:
 		$ b_0 .. b_2$ : \text{Nullstellen} \\
 		$ a_1, a_2$ : \text{Pole}
 	\end{emphbox}
-
-	\begin{sectionbox}
-		\includestandalone{circuits/biquad_df1.tikz}
-	\end{sectionbox}
 	
 \subsubsection{Biquad - Direct Form 2}
 
 	\begin{emphbox}
-		$ y[n]=b_{0}w[n]+b_{1}w[n-1]+b_{2}w[n-2] $ \\
-		$ w[n]=x[n]-a_{1}w[n-1]-a_{2}w[n-2].} $
+		$ {\scriptstyle y[n]=b_{0}w[n]+b_{1}w[n-1]+b_{2}w[n-2]} $ \\
+		$ {\scriptstyle w[n]=x[n]-a_{1}w[n-1]-a_{2}w[n-2]} $
 	\end{emphbox}
-
-	\begin{sectionbox}
-		\includestandalone{circuits/biquad_df2.tikz}
-	\end{sectionbox}

@@ -196,73 +196,199 @@
 
 \begin{sectionbox}
 	\subsection{Kondensator}
+	
+	
+	Energie: $ W = 1/2 \cdot C \cdot \cdot U^2 $
+	
+	Ladung: $ Q = C \cdot U $
+	
+	$ U(Q) = Q / C $
+	
+	
+	
+	
+	
+%	
+%	
+%	ezeichnung 	Kapazität 	Elektrisches Feld 	Schematische Darstellung
+%	Plattenkondensator 	C=	E=Qε0εrA 	
+%	Zylinderkondensator 	C=2πε0εrlln⁡(R2R1) 	E(r)=Q2πrlε0εr 	
+%	Kugelkondensator 	C=4πε0εr(1R1−1R2)−1 	E(r)=Q4πr2ε0εr 	
+%	Kugel	C=4πε0εr⋅R1
+%	
+	
+	Bauformen:
+	
+	\begin{emphbox}
+		\begin{tabular}{lll}
+			Bauform & Kapazität C & El. Feld E \\
+			Plattenkondensator & $ C = ε_0 \cdot ε_r \cdot A \cdot d $ & $ E = Q ε_0 ε_r A $ \\
+		\end{tabular}
+	\end{emphbox}
 
-	Lade-/Entladevorgang:
+	
+	% Formelsammlung PB S. 172
+	Ladung:
 	\begin{emphbox}
 		\begin{align*}
-			u_C(t) &= U_0+ ΔU \cdot e^{-{\frac{t}{τ}}} = U_0+ (U_{C,t0}-U_0) \cdot e^{-{\frac{t}{τ}}} \\
-			i_C(t) &= \frac{u_C(t)}{R_C} = \frac{U_0}{R_C}+\frac{ΔU}{R_C}\cdot e^{-{\frac{t}{τ}}}
+		dQ &= i(t) \cdot dt \\
+		Q(t) &= Q(t_0) + \int_{t_0}^{t_1}i(t) \cdot dt
 		\end{align*}
 	\end{emphbox}
 
 
-Strom-/Spannungsverlauf
-
-
-\includestandalone{figures/c_ui_diagram.tikz}
-%\subfile{figures/c_ui_diagram.tikz.tex}
-%\subfile{circuits/rlc_low_pass.tikz.tex}
-
-
-
-\begin{emphbox}
-	\begin{tabular}{l|l}
-		Ladevorgang & Entladevorgang \\
-		
-		$ u_C(t) = U_0 \cdot (1-e^{-{\frac{t}{τ}}}) $ &
-		$ u_C(t) = U_0 \cdot e^{-{\frac{t}{τ}}} $ \\
-
-		$ i_C(t) = I_0 \cdot e^{-{\frac{t}{τ}}} $ &
-		$ i_C(t) = -I_0 \cdot e^{-{\frac{t}{τ}}} $ \\
-		
-	\end{tabular}
-
-
-
-\end{emphbox}
-
-mit
-\begin{emphbox}
-	$I_0 = \frac{U_0}{R_C}$
+	Lade-/Entladevorgang (allg.):
+	\begin{emphbox}
+		\begin{align*}
+			u(t)
+			u_C(t) &= U_E + (U_0 - U_E) \cdot e^{-t/τ} \\
+			i_C(t) &= \frac{U_E - U_0}{R} \cdot e^{-t/τ}
+		\end{align*}
+	\end{emphbox}
 	
-	$τ = R_C \cdot C$
-\end{emphbox}
+	\begin{symbolbox}
+		$ U_0 $ : Startspannung \\
+		$ U_E $ : Endspannung \\
+		$ τ $ : Zeitkonstante. $ τ = R \cdot C $
+	\end{symbolbox}
 
+	Speziallfall: Ladevorgang von 0V, Entladevorgang nach 0V:
+	\begin{emphbox}
+		\begin{tabular}{l|l}
+			Ladevorgang & Entladevorgang \\
+			$ u_C(t) = U_E \cdot (1-e^{-t/τ}) $ &
+			$ u_C(t) = U_0 \cdot e^{-t/τ} $ \\
+			$ i_C(t) = \frac{U_E}{R} \cdot e^{-t/τ} $ &
+			$ i_C(t) = -\frac{U_0}{R} \cdot e^{-t/τ} $ \\
+			$ Q(t) = C \cdot U_E \cdot (1-e^{-t/τ}) $ &
+			$ Q(t) = C \cdot U_0 \cdot e^{-t/τ} $
+		\end{tabular}
+	\end{emphbox}
+
+	Strom-/Spannungsverlauf
+
+	\begin{tikzpicture}[scale=0.5]
+		% Achsen
+		\draw[->, thick] (0,0) -- (10.5,0) node[below] {$t$};
+		\draw[->, thick] (0,-2) -- (0,2.5) node[left] {$U, I$};
+	
+		% Asymptote U_0
+		\draw[dashed, gray] (0,2) -- (5,2) node[right] {$U_0$};
+	
+		% Markierung für \tau auf den Achsen
+		\draw (1,0.05) -- (1,-0.05) node[below] {$\tau$};
+		\draw (0.05, 1.264) -- (-0.05, 1.264) node[left] {$0{,}63\,U_0$};
+
+		% Spannungskurve
+		% Ladekurve: 2 * (1 - exp(-x))
+		\draw[domain=0:5, samples=100, smooth, variable=\x, blue, thick] 
+		plot ({\x}, {2*(1 - exp(-\x))}) node[above right] {Spannung $U_C$};
+	
+		% Entladekurve: 2 * exp(-x)
+		\draw[domain=5:10, samples=100, smooth, variable=\x, blue, thick] 
+		plot ({\x}, {2*exp(5-\x)}) node[below right] {};
+
+		% Stromkurve
+		\draw[domain=0:5, samples=100, smooth, variable=\x, red, thick] 
+		plot ({\x}, {1.5*(exp(-\x))}) node[above right] {Strom $I_C$};
+	
+		\draw[domain=5:10, samples=100, smooth, variable=\x, red, thick] 
+		plot ({\x}, {1.5*(-exp(5-\x))}) node[above right] {};
+
+		% Fix step
+		\draw[thick, red] (5,0) -- (5,-1.5);
+	
+		% Hilfslinien für den 63%-Punkt
+		\draw[dotted, gray] (1,0) -- (1,1.264) -- (0,1.264);
+	
+	\end{tikzpicture}
+
+
+	Beim Kondensator kann die Spannung nicht springen.
+	Am Kondensator eilt der Strom vor.
+
+	\includestandalone{figures/c_ui_diagram.tikz}
 	
 \end{sectionbox}
 
 \begin{sectionbox}
 	\subsection{Spule}
-
-	Lade-/Entladevorgang:
+	% Formelsammlung PB S. 172
+	Lade-/Entladevorgang (allg.):
 	\begin{emphbox}
-		$u_C(t) = U_0+ ΔU \cdot e^{-{\frac{t}{τ}}} = U_0+ (U_{C,t0}-U_0) \cdot e^{-{\frac{t}{τ}}} ???$
-
-		$i_C(t) = \frac{u_C(t)}{R_C} = \frac{U_0}{R_C}+\frac{ΔU}{R_C}\cdot e^{-{\frac{t}{τ}}} ???$
+		$ i_L(t) = I_E + (I_0 - I_E) \cdot e^{-t/τ} $ \\
+		$ u_L(t) = -R \cdot (I_0 - I_E) \cdot e^{-t/τ} $
 	\end{emphbox}
 
 	\begin{emphbox}
 		\begin{tabular}{l|l}
 			Ladevorgang & Entladevorgang \\
-			$u_L(t) = U_0 \cdot e^{-{\frac{t}{τ}}}$ &
-			$u_L(t) = -U_0 \cdot e^{-{\frac{t}{τ}}}$ \\
-			$i_L(t) = I_0 \cdot (1-e^{-{\frac{t}{τ}}})$ &
-			$i_L(t) = I_0 \cdot e^{-{\frac{t}{τ}}}$ \\
+			$u_L(t) = I_E \cdot R \cdot e^{-t/τ}$ &
+			$u_L(t) = -I_0 \cdot R \cdot e^{-t/τ}$ \\
+			$i_L(t) = I_E \cdot (1-e^{-t/τ})$ &
+			$i_L(t) = I_0 \cdot e^{-t/τ}$ \\
+			$i_L(0) = ??? $ & $ i_L(0) = ??? $ \\
+			$i_L(∞) = ??? $ & $ i_L(∞fire) = ??? $ \\
 		\end{tabular}
 	\end{emphbox}
 
-	mit: $I_0 = \frac{U_0}{R_L}, τ = \frac{L}{R_L}$	
+	\begin{symbolbox}
+		$ I_0 $ : Startspannung \\
+		$ I_E $ : Endspannung \\
+		$ τ $ : Zeitkonstante. $ τ = \frac{L}{R_L}$
+	\end{symbolbox}
 
+
+	mit:
+	\begin{emphbox}
+		$I_0 = \frac{U_0}{R_L}$\\
+		
+	\end{emphbox}
+	
+	Bei einer Spule (mit L = const), kann der Spulenfluss und -strom nicht springen.
+
+	Bei Induktivitäten die Ströme sich verspäten.
+	
+		Strom-/Spannungsverlauf
+	
+	\begin{tikzpicture}[scale=0.5]
+		% Achsen
+		\draw[->, thick] (0,0) -- (10.5,0) node[below] {$t$};
+		\draw[->, thick] (0,-2) -- (0,2.5) node[left] {$U, I$};
+		
+		% Asymptote U_0
+		\draw[dashed, gray] (0,2) -- (5,2) node[right] {$U_0$};
+		
+		% Markierung für \tau auf den Achsen
+		\draw (1,0.05) -- (1,-0.05) node[below] {$\tau$};
+		\draw (0.05, 1.264) -- (-0.05, 1.264) node[left] {$0{,}63\,U_0$};
+
+		% Spannungskurve
+		\draw[domain=0:5, samples=100, smooth, variable=\x, blue, thick] 
+		plot ({\x}, {2*(exp(-\x))}) node[above right] {Spannung $U_L$};
+
+		\draw[domain=5:10, samples=100, smooth, variable=\x, blue, thick] 
+		plot ({\x}, {2*(-exp(5-\x))}) node[above right] {};
+		% Fix step
+		\draw[thick, blue] (5,0) -- (5,-2);
+		
+		% Stromkurve
+		% Ladekurve: 2 * (1 - exp(-x))
+		\draw[domain=0:5, samples=100, smooth, variable=\x, red, thick] 
+		plot ({\x}, {1.5*(1 - exp(-\x))}) node[above right] {Strom $I_L$};
+		
+		% Entladekurve: 2 * exp(-x)
+		\draw[domain=5:10, samples=100, smooth, variable=\x, red, thick] 
+		plot ({\x}, {1.5*exp(5-\x)}) node[below right] {};
+		
+		% Hilfslinien für den 63%-Punkt
+		\draw[dotted, gray] (1,0) -- (1,1.264) -- (0,1.264);
+		
+	\end{tikzpicture}
+	
+	
+	Wechselstromverhalten
+	$u(t) = L \cdot \frac{di(t)}{dt}$
 	
 \end{sectionbox}
 
@@ -271,9 +397,11 @@ mit
 	\subsection{Phasenwinkel}
 
 	\begin{emphbox}
-		Kreisfrequenz: $\omega = 2\pi f = 2\pi/T$\\
-		Phasenwinkel: $\varphi(t) = \omega t + \varphi_0$\\
-		Kosinusform: $x(t) = \hat{x} \cos(\omega t + \varphi_0)$\\
+		\begin{tabular}{lll}
+			Kreisfrequenz: & $\omega$ &= $2\pi f = 2\pi/T$\\
+			Phasenwinkel: & $\varphi(t)$ &= $\omega t + \varphi_0$\\
+			Kosinusform: & $x(t)$ &= $\hat{x} \cos(\omega t + \varphi_0)$\\
+		\end{tabular}
 	\end{emphbox}
 
 		mit: f = Frequenz\\
@@ -288,12 +416,17 @@ mit
 	Für harmonisch schwingende zeitabhängige Grössen:
 	\begin{emphbox}
 		$a(t) = \hat{a} \cos(\omega t + \varphi_0)$\\
-	
 	\end{emphbox}
+	
+	
+	% Test only!!!
+	$ A = \phase{60°} $
+	
 \end{sectionbox}
 
 \begin{sectionbox}
 	\subsection{Frequenzgang}
+	% Formelsammlung PB S. 229
 	\begin{emphbox}
 		Verstärkung/Dämpfung: $v = 20\log \frac{G}{G_0}$
 	\end{emphbox}
@@ -312,6 +445,37 @@ mit
 		Normierte Frequenz: $\Omega = \frac{\omega}{\omega_g}$
 	\end{emphbox}
 
+	Darstellungsarten:\\
+	- Bode-Plot\\
+	- Ortskurve (Nyquist-Diagramm)
+\end{sectionbox}
+
+\begin{sectionbox}
+	\subsection{Bode-Plot}
+
+	Aufgeteilt in Amplituden-Frequenzgang und Phasen-Frequenzgang:
+	
+	Amplituden-Frequenzgang (Magnitude plot)
+
+	Abszisse: Frequenz f oder Kreisfrequenz $\displaystyle \omega$ (log. Einteilung) \\
+	Ordinate: Amplitude in dB, $\displaystyle |H|$ 
+
+The Bode magnitude plot is the graph of the function $\displaystyle |H(s=j\omega )|$ of frequency $\displaystyle \omega $ (with j $\displaystyle j$ being the imaginary unit). 
+
+	\begin{emphbox}
+		Amplitude: $ A = |H(j \omega)| $ \\
+		Phase: $ \phi = \arg H(j \omega)$
+	\end{emphbox}
+
+% is plotted on the axis at 20 log 10 ⁡ | H | {\displaystyle 20\log _{10}|H|}.
+
+	Phasen-Frequenzgang (Phase response):
+
+	Abszisse: wie bei Amplituden-Frequenzgang \\
+	Ordinate: Phase (Grad), (lin. Einteilung)
+
+	Phase: $ \arg \left(H(s=j\omega )\right) $
+
 \end{sectionbox}
 
 \begin{sectionbox}
@@ -319,13 +483,13 @@ mit
 	\subsection{Scheitelfaktor}
 	Verhältnis Scheitelwert zu Effektivwert einer Wechselgrösse, auch: Crestfaktor
 	\begin{emphbox}
-		Scheitelfaktor: $k_s = \frac{\abs{X}_{max}}{X_{eff}}$
+		Scheitelfaktor: $ \mathrm{k_s = \frac{\abs{X}_{max}}{X_{eff}}}$
 	\end{emphbox}
 
 	Verhältnis Spitzenleistung zur mittleren Leistung eines Signals, auch: PAPR (Peak-to-Average Power Ratio)
 
 	\begin{emphbox}
-		PAPR: = $ {k_s}^2 = \frac{\abs{X}^2_{max}}{X^2_{eff}} $ 
+		PAPR: = $ \mathrm{{k_s}^2 = \frac{\abs{X}^2_{max}}{X^2_{eff}}} $ 
 	\end{emphbox}
 \end{sectionbox}
 
@@ -340,8 +504,8 @@ mit
 				\text{Polarform}: {\underline {Z}} &= |{\underline {Z}}|\cdot e^{\mathrm {j} \varphi } \\
 				\text{kart. Form}: \underline {Z} &= R + \mathrm {j} X \\
 				\text{Wirkwiderstand (Resistanz)}: R &= \Re(\underline{Z}) = Z \cos \varphi \\
-				\text{Blindwiderstand (Reaktanz)}: X &= \Im(\underline{Z}) = Z \sin \varphi \\
-				\text{Scheinwiderstand}: Z &= |{\underline {Z}}| = \frac{\hat{u}}{\hat{\i}} = \frac{U_{eff}}{I_{eff}}
+				\text{Blindwiderstand (Reaktanz)}: \mathrm{X} &= \mathrm{\Im(\underline{Z}) = Z \sin \varphi} \\
+				\text{Scheinwiderstand}: Z &= \mathrm{|{\underline {Z}}| = \frac{\hat{u}}{\hat{\i}} = \frac{U_{eff}}{I_{eff}}}
 			\end{align*}
 		\end{emphbox}
 %	{\displaystyle {\underline {Z}}} 	  	Impedanz (komplexe Impedanz)
@@ -375,51 +539,15 @@ Oktave (bei Frequenzverhältnissen) = *2 bzw. /2
 	Logarithmische Verhältnisse:
 
 	\begin{tabular}{c|c|c|c|c|c}
-		Q & $ P_1/P_2 $ & $ F_1/F_2 $ & Q & $ P_1/P_2 $ & $ F_1/F_2 $\\
-		40 dB & 10000 & 100 & -40 dB & 0.0001 & 0.01 \\
-		20 dB & 100 & 10 & -20 dB& 0.01 & 0.1 \\
-		10 dB & 10 & $\approx$3.16 & -10 dB& 0.1 & $\approx$0.32 \\
-		6 dB & $\approx$4 & $\approx$2 & -6 dB &$\approx$0.25 & $\approx$0.5\\
-		3 dB & $\approx$2 & $\approx$1.41 & -3 dB & $\approx$0.5&$\approx$0.71 \\
-		1 dB & $\approx$1.26 & $\approx$1.12 & -1 dB & $\approx$0.79&$\approx$0.89\\
-		0 dB & 1 & 1 & & & \\
+		Q		& $ P_1/P_2 $	& $ F_1/F_2 $ & Q & $ P_1/P_2 $ & $ F_1/F_2 $\\
+		40 dB	& 10000			& 100 & -40 dB & 0.0001 & 0.01 \\
+		20 dB	& 100			& 10 & -20 dB& 0.01 & 0.1 \\
+		10 dB	& 10			& $\approx$3.16 & -10 dB& 0.1 & $\approx$0.32 \\
+		6 dB	& $\approx$4	& $\approx$2 & -6 dB &$\approx$0.25 & $\approx$0.5\\
+		3 dB	& $\approx$2	& $\approx$1.41 & -3 dB & $\approx$0.5&$\approx$0.71 \\
+		1 dB	& $\approx$1.26	& $\approx$1.12 & -1 dB & $\approx$0.79&$\approx$0.89\\
+		0 dB	& 1 & 1 & & & \\
 	\end{tabular}
 
 \end{sectionbox}
-
-\subsection{Übertragungsfunktion}
-
-\begin{sectionbox}
-Kontinuierliche LTI-Systeme:
-	\begin{emphbox}
-		$ H(s) = \frac{Y(s)}{X(s)} = \frac{\mathcal{L}\{y(t)\}}{\mathcal{L}\{x(t)\}} $ bzw. $ Y(s) = H(s) \cdot X(s) $
-	\end{emphbox}
-\end{sectionbox}
-\begin{sectionbox}
-	Zeitdiskrete LTI-Systeme:
-	\begin{emphbox}
-		$ H(z) = \frac{Y(z)}{X(z)} = \frac{\mathcal{Z}\{y[k]\}}{\mathcal{Z}\{x[k]\}} $
-	\end{emphbox}
-\end{sectionbox}
-
-
-Laplace: $ s = \sigma + j \omega $ (transient and steady state)
-
-Fourier: $ s = j \omega $ mit $\sigma = 0$ (steady state only)
-
-
-Laplace-Transformation:
-
-$ x(t) \rightarrow X(s) $
-
-
-\begin{tikzpicture}
-	\node (OL) [draw=black] {Signale im kont. Zeitbereich};
-	\node (OR) [draw=black,right=3cm of OL,align=center] {Spektralbereich\\ Laplace-Bildbereich};
-	\node (UL) [draw=black,below=of OL] {Signale im diskr. Zeitbereich};
-	\node (UR) [draw=black,right=3cm of UL,align=center] {Spektralbereich\\ z-Bildbereich};
-	\draw (OL) edge[->] node[above,align=center] {Laplace-Transformation\\Abtastung} (OR);
-	\draw (OL) edge[->] node[right,align=center] {Diskretisierung\\Abtastung} (UL);
-	\draw (UL) edge[->] node[above,align=center] {z-Transformation} (UR);
-\end{tikzpicture}
 

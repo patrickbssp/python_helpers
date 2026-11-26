@@ -33,6 +33,7 @@ series_translations = {
 broadcaster_list = {
 	'ard_hd'			: 'ARD HD',
 	'ard-alpha_hd'		: 'ARD Alpha HD',
+	'arte_hd'		    : 'ARTE HD',
 	'br_hd'				: 'BR HD',
 	'hr_hd'				: 'HR HD',
 	'mdr_hd'			: 'MDR HD',
@@ -110,8 +111,11 @@ def convert_file_name(file_name):
 				series = series_translations[series]
 			if series in series_without_seasons:
 				print(title_raw)
-				print(episode)
-				season_episode = f'E{int(episode):02}'
+				if not episode:
+					season_episode = 'Exxx'
+				else:
+					print(episode)
+					season_episode = f'E{int(episode):02}'
 			new_title = f'{series} - {season_episode} - {s[1]}'
 		else:
 			new_title = title_raw
@@ -151,9 +155,9 @@ if __name__ == '__main__':
 			print("{} is not a valid folder".format(start_dir))
 			print_usage_and_quit()
 
-	    # Search for all MP3s and extract their Artist/Album path parts
+	    # Search for all MP4 starting with 20* like 2026-09-19
 		filelist = []
-		for filename in glob.glob(start_dir+'/*.mp4'):
+		for filename in glob.glob(start_dir+'/20*.mp4'):
 			filelist.append(filename)
 
 		for full_path in filelist:

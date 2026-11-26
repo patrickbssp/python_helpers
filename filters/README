@@ -1,0 +1,4 @@
+If module control can't be installed, install the module there and run a virtual env, named e.g. control:
+
+source ~/venvs/control/bin/activate
+python3 ./low_pass.py

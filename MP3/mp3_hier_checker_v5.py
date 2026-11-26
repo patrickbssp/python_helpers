@@ -38,6 +38,10 @@
 # / (slash) -> U+29F8   ⧸   e2 a7 b8  BIG SOLIDUS     (page Misc. Mathematical Symbols-B)
 # / (slash) -> U+2215   ∕   e2 88 95  DIVISION SLASH) (page Mathematical Operators)
 # : (colon) -> U+2236   ∶   e2 88 b6  RATIO           (page Mathematical Operators)
+#
+# Todo:
+#
+# For album mismatches  within the same artist, do not print every song, but only once.
 
 import sys
 import re
@@ -61,10 +65,11 @@ num_mp3 = 0
 
 class ViolationCounter:
     _num_violations = 0
-    _violations = []
+    # Using set to eliminate duplicates
+    _violations = set()
 
     def add_violation(self, text):
-        self._violations.append(text)
+        self._violations.add(text)
 
     def report_violations(self):
         print(f'num. violations: {self.get_violation_cnt()}')
@@ -334,7 +339,13 @@ def extract_tags_to_csv(top_dir, csv_file):
             csv_wh.writerow(tag)
 
 def report_mismatch(fname, item, f_item, t_item):
-    violations.add_violation('Mismatch in {}, file: {} tag: {} (file: {})'.format(item, f_item, t_item, fname))
+    # For album mismatches, only report the first offending file
+    if item == 'Album':
+        if debug:
+            print('Mismatch in {}, file: {} tag: {} (file: {})'.format(item, f_item, t_item, fname))
+        violations.add_violation('Mismatch in {}, file: {} tag: {})'.format(item, f_item, t_item))
+    else:
+        violations.add_violation('Mismatch in {}, file: {} tag: {} (file: {})'.format(item, f_item, t_item, fname))
 
 def report_substitution(reason, orig, sub):
     if enable_report_substitutions:

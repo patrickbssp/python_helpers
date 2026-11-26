@@ -1,0 +1,66 @@
+	\begin{tikzpicture}[x=2cm,y=2cm]
+	% Biquad Direct Form 2
+	% Note: coordinates are multiples of x and y, i.e. with x=y=1.4cm, (0.5,0.75)
+	% becomes 7mm, and 10.5mm respectively
+	% Middle
+	\coordinate (O) at (0,0);
+	\DSPDelayP {D0} {(0,-0.5)};
+	\DSPDelayP {D1} {(0,-1.5)};
+	\draw[signal] (O) -- (D0);
+	\draw[signal] (D0) -- (D1);
+	% Ellipsis
+	\DSPDelayP {D2} {(0,-3.5)};
+	\draw[thick] (D1) -- (0,-2.2);
+	\draw[thick,dotted] (0,-2.2) -- (0,-2.7);
+	\draw[signal] (0,-2.7) -- (D2);
+	\draw[thick] (D2) -- (0,-4);
+	% LHS
+	\DSPSummerP	{SA0} {(-1,0)};
+	\DSPGainP[shape border rotate=180] {GA1} {(-0.4,-1)}{-a_1};
+	\DSPSummerP	{SA1} {(-1,-1)};
+	\DSPGainP[shape border rotate=180] {GA2} {(-0.4,-2)}{-a_2};
+	\DSPSummerP	{SA2} {(-1,-2)};
+	% LHS ellipsis
+	\DSPGainP[shape border rotate=180] {GA3} {(-0.4,-3)}{-a_{M-1}};	
+	\DSPSummerP	{SA3} {(-1,-3)};
+	\DSPGainP[shape border rotate=180] {GA4} {(-0.4,-4)}{-a_{M}};	
+	% Input and LHS
+	\draw[signal] (-1.3,0) node[left]{$x[n]$} -- (SA0);
+	\draw[signal] (SA1) -- (SA0);
+	\draw[signal] (SA2) -- (SA1);
+	\draw[signal] (GA1) -- (SA1);
+	\draw[signal] (GA2) -- (SA2);
+	\draw[signal] (GA3) -- (SA3);
+	\draw[signal] (GA4) -| (SA3);
+	\draw[signal] (0,-1) -- (GA1);
+	\draw[signal] (0,-2) -- (GA2);
+	\draw[signal] (0,-3) -- (GA3);
+	\draw[signal] (0,-4) -- (GA4);
+	\draw[signal,dotted] (SA3) -- (SA2);
+	% RHS
+	\DSPGainP	{GB0} {(0.4,0)} {b_0} ;
+	\DSPSummerP	{SB0} {(1,0)};
+	\DSPGainP	{GB1} {(0.4,-1)} {b_1};
+	\DSPSummerP	{SB1} {(1,-1)};
+	\DSPGainP	{GB2} {(0.4,-2)} {b_2};
+	\DSPSummerP	{SB2} {(1,-2)};
+	% RHS ellipsis
+	\DSPGainP	{GB3} {(0.4,-3)} {b_{N-1}};
+	\DSPSummerP	{SB3} {(1,-3)};
+	\DSPGainP	{GB4} {(0.4,-4)} {b_{N}};
+	% Output and RHS signals
+	\draw[signal] (SB0) -- (1.3,0) node[right]{$y[n]$};
+	\draw[signal] (SA0) -- (GB0);
+	\draw[signal] (SB1) -- (SB0);
+	\draw[signal] (SB2) -- (SB1);
+	\draw[signal] (0,-1) -- (GB1);
+	\draw[signal] (0,-2) -- (GB2);
+	\draw[signal] (0,-3) -- (GB3);
+	\draw[signal] (0,-4) -- (GB4);
+	\draw[signal] (GB0) -- (SB0);
+	\draw[signal] (GB1) -- (SB1);
+	\draw[signal] (GB2) -- (SB2);
+	\draw[signal] (GB3) -- (SB3);
+	\draw[signal] (GB4) -| (SB3);
+	\draw[signal,dotted] (SB3) -- (SB2);
+\end{tikzpicture}
