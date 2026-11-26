@@ -1,0 +1,11 @@
+The compress function of MacOS tends to create files under the folder __MACOS in archives.
+
+They can be removed by zip directly:
+
+bash
+zip -d archive.zip "__MACOSX/*" "__MACOSX/"
+
+Or for multiple files:
+
+bash
+for f in *.zip; do zip -d "$f" "__MACOSX/*" "__MACOSX/"; done
